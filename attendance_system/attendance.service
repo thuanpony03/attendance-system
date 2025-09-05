@@ -1,0 +1,14 @@
+[Unit]
+Description=Attendance System Flask App
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/attendance_system
+Environment="PATH=/var/www/attendance_system/venv/bin"
+ExecStart=/var/www/attendance_system/venv/bin/gunicorn --config gunicorn.conf.py wsgi:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

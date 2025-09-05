@@ -1,0 +1,11 @@
+# Attendance System Automated Backup
+# Add this to root crontab with: crontab -e
+
+# Daily backup at 2 AM
+0 2 * * * /var/www/attendance_system/backup.sh >> /var/log/attendance_backup.log 2>&1
+
+# Weekly system status check (Mondays at 9 AM)
+0 9 * * 1 /var/www/attendance_system/status.sh >> /var/log/attendance_status.log 2>&1
+
+# Monthly log cleanup (1st day of month at 3 AM)
+0 3 1 * * find /var/log -name "*attendance*" -mtime +30 -delete
